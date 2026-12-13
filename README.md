@@ -51,7 +51,3 @@ npm run dev
 Open the [Django landing page](http://localhost:8000/) and choose **Open the shop**. The frontend runs at [localhost:5173](http://localhost:5173/). Sign up with test data, log in, then use **Add item** on the shop page.
 
 If port 8000 is unavailable, append `18000` to the backend's `runserver` command. Add `VITE_API_URL=http://localhost:18000/api` to `frontend/.env.local` before starting Vite, then open the [landing page on port 18000](http://localhost:18000/).
-
-## Review notes
-
-See [REPORT.md](REPORT.md) for the draft and the status of the evidence.

@@ -1,20 +1,15 @@
 import logging
 
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
-
 from django.contrib.auth.models import User
 from django.db import IntegrityError
 from rest_framework import serializers
 from rest_framework.exceptions import AuthenticationFailed
-
 # Fix A07: uncomment this import with SignupSerializer.validate_password
 # from django.contrib.auth.password_validation import validate_password
-
 from .models import Item
 
-
 logger = logging.getLogger(__name__)
-
 
 class ItemSerializer(serializers.ModelSerializer):
     class Meta:
@@ -26,7 +21,6 @@ class ItemSerializer(serializers.ModelSerializer):
         if price < 0:
             raise serializers.ValidationError("Price cannot be negative.")
         return price
-
 
 class SignupSerializer(serializers.ModelSerializer):
     email = serializers.CharField(max_length=254)
@@ -41,7 +35,6 @@ class SignupSerializer(serializers.ModelSerializer):
     # def validate_password(self, value):
     #     validate_password(value)
     #     return value
-
     def create(self, validated_data):
         try:
             return User.objects.create_user(**validated_data)
@@ -52,7 +45,6 @@ class SignupSerializer(serializers.ModelSerializer):
                     {"username": "A user with that username already exists."}
                 )
             raise
-
 
 class ShopTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):

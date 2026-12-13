@@ -1,13 +1,10 @@
 from django.urls import path
 from rest_framework_simplejwt.views import TokenObtainPairView
-
 from shop import views
 from shop.serializers import ShopTokenObtainPairSerializer
 
-
 class ShopTokenObtainPairView(TokenObtainPairView):
     serializer_class = ShopTokenObtainPairSerializer
-
 
 urlpatterns = [
     path("", views.landing, name="landing"),

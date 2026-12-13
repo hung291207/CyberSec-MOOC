@@ -1,5 +1,3 @@
-"""Create a local demo JWT using the signing key exposed in settings.py."""
-
 import argparse
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
